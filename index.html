@@ -283,8 +283,6 @@ footer{background:var(--ink);color:#fff;padding:4rem 3rem 2rem}
 
 /* ══ MOVIMIENTO E INTERACCIÓN (nov 2026) ══ */
 .scroll-progress{position:fixed;top:0;left:0;height:2px;width:100%;background:linear-gradient(90deg,var(--terra),var(--terra-l));transform:scaleX(0);transform-origin:left;z-index:1000;pointer-events:none}
-header{transition:box-shadow .4s,background-color .4s}
-header.scrolled{box-shadow:0 8px 30px -12px rgba(45,20,40,.18);background:rgba(253,249,251,.94);backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:saturate(1.2) blur(10px)}
 .hero-left>*{opacity:0;transform:translateY(28px);animation:heroUp 1.1s cubic-bezier(.2,.7,.2,1) forwards}
 .hero-left>*:nth-child(1){animation-delay:.15s}.hero-left>*:nth-child(2){animation-delay:.3s}.hero-left>*:nth-child(3){animation-delay:.5s}.hero-left>*:nth-child(4){animation-delay:.65s}
 @keyframes heroUp{to{opacity:1;transform:none}}
@@ -315,6 +313,16 @@ header.scrolled{box-shadow:0 8px 30px -12px rgba(45,20,40,.18);background:rgba(2
 @media (prefers-reduced-motion:reduce){
   .hero-left>*,.hero-img-main img{animation:none;opacity:1;transform:none}
   .rv,.cat-card.rv,.cat-card.rv .cat-img,.bar-grow{opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}
+}
+
+/* ══ FOTOS ESTÁTICAS EN TODA LA WEB + MÓVIL CON FOTO PRIMERO (dic 2026) ══ */
+.hero-img-main img,.cat-img,.prod-img-wrap img{animation:none!important;transition:none!important;transform:none!important}
+#img-cat-trajes-m{transform:scale(1.25)!important}
+.cat-card,.cat-card.rv,.cat-card.rv.in{clip-path:none!important;transform:none!important;transition:box-shadow .3s!important}
+.prod-card.rv{opacity:1!important;transform:none!important;transition:none!important}
+@media(max-width:768px){
+  .hero{display:flex!important;flex-direction:column}
+  .hero-right{order:-1}
 }
 </style>
 </head>
@@ -437,7 +445,7 @@ header.scrolled{box-shadow:0 8px 30px -12px rgba(45,20,40,.18);background:rgba(2
       </div>
       <div class="fld"><label>Nombre</label><input id="adm-name" type="text" placeholder="Vestido Flores Primavera"></div>
       <div class="fld2">
-        <div class="fld"><label>Marca</label><select id="adm-brand"><option>Sonia Peña</option><option>Carla Ruiz</option><option>Paz Torras</option><option>Sissus</option><option>Christian Koelhert</option><option>Lino Clemente</option><option>Otra</option></select></div>
+        <div class="fld"><label>Marca</label><select id="adm-brand"><option>Sonia Peña</option><option>Carla Ruiz</option><option>Paz Torras</option><option>Sissus</option><option>Christian Koelhert</option><option>Lino Clemente</option><option>Couture by Rosa Clará</option><option>Marfil by Rosa Clará</option><option>Otra</option></select></div>
         <div class="fld"><label>Categoría</label><select id="adm-cat"><option value="mujer">Mujer — Vestidos</option><option value="mujer">Mujer — Trajes</option><option value="mujer">Mujer — Vestidos casual</option><option value="mujer">Mujer — Pantalones</option><option value="hombre">Hombre — Trajes</option><option value="hombre">Hombre — Camisas</option><option value="hombre">Hombre — Chaquetas</option></select></div>
       </div>
       <div class="fld2">
@@ -612,6 +620,7 @@ header.scrolled{box-shadow:0 8px 30px -12px rgba(45,20,40,.18);background:rgba(2
         <div class="fld"><label>Colecciones (una por línea)</label><textarea id="txt-colecciones" style="min-height:130px">Sonia Peña
 Carla Ruiz
 Couture by Rosa Clará
+Marfil by Rosa Clará
 Paz Torras
 Sissus
 Christian Koelhert
@@ -1008,11 +1017,11 @@ Lino Clemente</textarea></div>
   </div>
   <div style="display:flex;align-items:center;gap:2rem;margin-bottom:3rem;flex-wrap:wrap">
     <div style="text-align:center;min-width:130px">
-      <div style="font-family:'Playfair Display',serif;font-size:4rem;font-weight:700;color:var(--ink);line-height:1" id="rev-score">4,8</div>
+      <div style="font-family:'Playfair Display',serif;font-size:4rem;font-weight:700;color:var(--ink);line-height:1" id="rev-score">4,9</div>
       <div style="color:#f5a623;font-size:1.4rem;letter-spacing:2px;margin:.3rem 0">★★★★★</div>
-      <div style="font-size:.78rem;color:var(--muted)" id="rev-total">87 opiniones</div>
+      <div style="font-size:.78rem;color:var(--muted)" id="rev-total">108 reseñas en Google</div>
     </div>
-    <div style="flex:1;min-width:180px">
+    <div id="rev-bars" style="flex:1;min-width:180px;display:none">
       <div style="display:flex;align-items:center;gap:.7rem;margin-bottom:.4rem"><span style="font-size:.75rem;color:var(--muted);width:14px">5</span><div style="flex:1;height:8px;background:var(--border);border-radius:4px;overflow:hidden"><div style="width:82%;height:100%;background:#f5a623;border-radius:4px"></div></div><span style="font-size:.75rem;color:var(--muted)">71</span></div>
       <div style="display:flex;align-items:center;gap:.7rem;margin-bottom:.4rem"><span style="font-size:.75rem;color:var(--muted);width:14px">4</span><div style="flex:1;height:8px;background:var(--border);border-radius:4px;overflow:hidden"><div style="width:12%;height:100%;background:#f5a623;border-radius:4px"></div></div><span style="font-size:.75rem;color:var(--muted)">14</span></div>
       <div style="display:flex;align-items:center;gap:.7rem"><span style="font-size:.75rem;color:var(--muted);width:14px">1</span><div style="flex:1;height:8px;background:var(--border);border-radius:4px;overflow:hidden"><div style="width:1%;height:100%;background:#f5a623;border-radius:4px"></div></div><span style="font-size:.75rem;color:var(--muted)">2</span></div>
@@ -1033,9 +1042,9 @@ Lino Clemente</textarea></div>
     <h2 class="section-title" data-t="onSocial">En redes <em>sociales</em></h2>
   </div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;max-width:700px;margin:0 auto">
-    <a id="ig-link" href="https://www.instagram.com/ibimodaibi/" target="_blank" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:2.5rem 2rem;border:1px solid var(--border);border-radius:4px;text-decoration:none;color:var(--ink);transition:border-color .3s" onmouseover="this.style.borderColor='var(--terra)'" onmouseout="this.style.borderColor='var(--border)'">
+    <a id="ig-link" href="https://www.instagram.com/ibimodaplanells/" target="_blank" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:2.5rem 2rem;border:1px solid var(--border);border-radius:4px;text-decoration:none;color:var(--ink);transition:border-color .3s" onmouseover="this.style.borderColor='var(--terra)'" onmouseout="this.style.borderColor='var(--border)'">
       <svg width="44" height="44" viewBox="0 0 24 24"><defs><linearGradient id="ig" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#f09433"/><stop offset="50%" stop-color="#dc2743"/><stop offset="100%" stop-color="#bc1888"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="5" fill="url(#ig)"/><circle cx="12" cy="12" r="4" stroke="white" stroke-width="1.5" fill="none"/><circle cx="17.5" cy="6.5" r="1" fill="white"/></svg>
-      <div style="text-align:center"><div style="font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:.2rem">Instagram</div><div style="font-size:.78rem;color:var(--muted)">@ibimodaibi</div></div>
+      <div style="text-align:center"><div style="font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:.2rem">Instagram</div><div style="font-size:.78rem;color:var(--muted)">@ibimodaplanells</div></div>
       <span style="font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--terra);border-bottom:1px solid var(--terra);padding-bottom:1px" data-t="followBtn">Seguir →</span>
     </a>
     <a id="fb-link" href="https://www.facebook.com/ibimodaibiza/" target="_blank" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:2.5rem 2rem;border:1px solid var(--border);border-radius:4px;text-decoration:none;color:var(--ink);transition:border-color .3s" onmouseover="this.style.borderColor='#1877F2'" onmouseout="this.style.borderColor='var(--border)'">
@@ -1066,7 +1075,7 @@ Lino Clemente</textarea></div>
       <p class="footer-tagline" id="footer-tagline">Colecciones exclusivas para mujer y hombre desde Sant Antoni de Portmany, Ibiza.</p>
       <div class="footer-social">
         <a id="fb-footer" href="https://www.facebook.com/ibimodaibiza/" target="_blank" class="social-btn">f</a>
-        <a id="ig-footer" href="https://www.instagram.com/ibimodaibi/" target="_blank" class="social-btn">◎</a>
+        <a id="ig-footer" href="https://www.instagram.com/ibimodaplanells/" target="_blank" class="social-btn">◎</a>
         <a id="wa-footer" href="https://wa.me/34655024049" target="_blank" class="social-btn">💬</a>
       </div>
     </div>
@@ -1074,6 +1083,7 @@ Lino Clemente</textarea></div>
       <li><span class="footer-plain">Sonia Peña</span></li><li><span class="footer-plain">Carla Ruiz</span></li>
       <li><span class="footer-plain">Paz Torras</span></li><li><span class="footer-plain">Sissus</span></li>
       <li><span class="footer-plain">Christian Koelhert</span></li><li><span class="footer-plain">Lino Clemente</span></li>
+      <li><span class="footer-plain">Couture by Rosa Clará</span></li><li><span class="footer-plain">Marfil by Rosa Clará</span></li>
     </ul></div>
     <div class="footer-col"><h4 data-t="footerInfo">Información</h4><ul>
       <li><a href="javascript:void(0)" onclick="openLegal('envios')" data-t="footerShipping">Envíos</a></li>
